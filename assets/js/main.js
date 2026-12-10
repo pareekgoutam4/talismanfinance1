@@ -40,3 +40,40 @@
   }
   }
 })();
+
+/* materials: one-line scroller with arrows + mouse drag (t362) */
+(function () {
+  var rail = document.querySelector('.mat-rail'); if (!rail) return;
+  var track = rail.querySelector('.mat-grid'), prev = rail.querySelector('.mat-arrow--prev'), next = rail.querySelector('.mat-arrow--next');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step() {
+    var t = track.querySelector('.mat');
+    return t ? t.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth * 0.8;
+  }
+  function update() {
+    var max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+    rail.classList.toggle('is-static', max <= 2);
+    prev.disabled = x <= 2; next.disabled = x >= max - 2;
+  }
+  function go(dir) {
+    var s = step(), n = Math.max(1, Math.floor(track.clientWidth / s) - 1);
+    track.scrollBy({ left: dir * s * n, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+  // mouse drag (touch already swipes natively)
+  var down = false, sx = 0, sl = 0;
+  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; sx = e.clientX; sl = track.scrollLeft; track.classList.add('is-drag');
+    try { track.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  track.addEventListener('pointermove', function (e) { if (down) track.scrollLeft = sl - (e.clientX - sx); });
+  function end() { if (!down) return; down = false; track.classList.remove('is-drag'); }
+  track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end); track.addEventListener('lostpointercapture', end);
+})();

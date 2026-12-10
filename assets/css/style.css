@@ -86,7 +86,6 @@ ul{padding:0;list-style:none}
 
 /* ---------- MATERIALS (p3 + p4) ---------- */
 .materials{background:#000;padding:calc(108*var(--u)) calc(108*var(--u)) calc(90*var(--u))}
-.mat-grid{max-width:1704px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(53*var(--u));row-gap:calc(84*var(--u))}
 .mat__img{aspect-ratio:533/666;overflow:hidden;background:#06101f}
 .mat__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.65,.2,1)}
 .mat:hover .mat__img img{transform:scale(1.045)}
@@ -95,7 +94,7 @@ ul{padding:0;list-style:none}
 
 /* ---------- 3D (p5) ---------- */
 .d3{background:#05050f}
-.d3__art{position:absolute;inset:0;background:#0d1015 url(../img/3d-workshop-wide.png) center/cover no-repeat}
+.d3__art{position:absolute;inset:0;background:#0d1015 url(../img/Talisman\ Awards\ Corporate\ Pitch.png) center/cover no-repeat}
 .d3__shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.76),transparent 62%)}
 .d3__big{font:400 calc(280*var(--u))/1.075 var(--f-arimo);margin-left:calc(-2*var(--u));white-space:nowrap}
 .d3__p{font-size:calc(26*var(--u));line-height:1.4}
@@ -223,7 +222,6 @@ ul{padding:0;list-style:none}
 
   /* materials */
   .materials{padding:clamp(48px,8vw,90px) clamp(18px,5vw,56px)}
-  .mat-grid{column-gap:clamp(12px,3vw,28px);row-gap:clamp(32px,6vw,56px)}
   .mat__l{font-size:clamp(16px,3.5vw,32px);margin-top:14px}
 
   /* 3D */
@@ -290,7 +288,6 @@ ul{padding:0;list-style:none}
 
 /* mobile: trophy rows become swipeable rails, 2-col materials */
 @media (max-width:599px){
-  .mat-grid{grid-template-columns:repeat(2,1fr)}
   .mat__img{aspect-ratio:533/640}
   .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:34px 18px 30px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .row::-webkit-scrollbar{display:none}
@@ -495,4 +492,45 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   .mbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-left:8px;padding-right:8px}
   .mbar a{gap:5px;min-width:0;padding:0 4px;font-size:clamp(9.5px,2.9vw,11.5px);letter-spacing:.03em;white-space:nowrap}
   .mbar .i{width:15px;height:15px;flex:none}
+}
+
+/* ---------- MATERIALS: one scrollable line + arrows (t362) ---------- */
+.mat-rail{position:relative;max-width:1704px;margin:auto;--mw:clamp(210px,19.5vw,360px);--mr:1.25}
+.mat-grid{display:flex;gap:clamp(14px,1.7vw,28px);overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}
+.mat-grid::-webkit-scrollbar{display:none}
+.mat-grid.is-drag{scroll-snap-type:none;cursor:grabbing}
+.mat-grid img{-webkit-user-drag:none;user-drag:none}
+.mat{flex:0 0 var(--mw);min-width:0;scroll-snap-align:start}
+.mat__l{font-size:clamp(16px,1.7vw,30px);margin-top:clamp(12px,1.2vw,22px)}
+.mat-arrow{position:absolute;z-index:3;top:calc(var(--mw)*var(--mr)/2 - 24px);width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:rgba(5,5,15,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer;transition:opacity .3s,background .3s,color .3s,transform .3s,border-color .3s}
+.mat-arrow--prev{left:10px}
+.mat-arrow--next{right:10px}
+.mat-arrow:hover{background:#fff;color:#05050f;border-color:#fff}
+.mat-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mat-arrow:active{transform:scale(.94)}
+.mat-arrow[disabled]{opacity:0;pointer-events:none}
+.mat-rail.is-static .mat-arrow{display:none}
+@media (max-width:1099px){
+  .mat-rail{--mw:clamp(176px,24vw,260px)}
+}
+@media (max-width:599px){
+  .mat-rail{--mw:40vw;--mr:1.2}
+  .mat-arrow{width:44px;height:44px;top:calc(var(--mw)*var(--mr)/2 - 22px)}
+  .mat-arrow--prev{left:6px}
+  .mat-arrow--next{right:6px}
+  .mat__l{font-size:16px;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.mat-arrow{transition:none}}
+
+/* ---------- 3D section on the printer lab photo (t362) ---------- */
+@media (max-width:767px){
+  .d3__art{background-image:url(../img/3d-printer-lab-m.jpg);background-position:center}
+}
+
+/* readability over the lab photo (t362) */
+.d3__shade{background:radial-gradient(70% 60% at 6% 4%,rgba(0,0,0,.5),transparent 70%),linear-gradient(0deg,rgba(0,0,0,.78),transparent 62%)}
+.d3__big{text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.d3__p{text-shadow:0 2px 14px rgba(0,0,0,.75)}
+@media (max-width:1099px){
+  .d3__shade{background:radial-gradient(80% 45% at 8% 0%,rgba(0,0,12,.5),transparent 70%),linear-gradient(0deg,rgba(0,0,12,.82) 0,rgba(0,0,12,.35) 55%,transparent)}
 }
